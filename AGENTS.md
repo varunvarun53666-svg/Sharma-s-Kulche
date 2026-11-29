@@ -34,3 +34,4 @@ use the editor.
 - Reviews: public.reviews with approved=false on insert (RLS); only approved rows are readable. Moderation is done by flipping approved in the database.
 - Open/Closed badges compute in IST via src/lib/hours.ts on the client only (avoids hydration mismatch).
 - Contact form sends via a pre-filled WhatsApp message (no table) — keep it that way unless asked to store enquiries.
+- Catering and franchise leads use server-validated server functions and privileged inserts; only admin-role accounts may read leads or mark them contacted, and Resend notification sending stays optional so mail failures never block saving.

@@ -1,32 +1,26 @@
 import { createFileRoute, useNavigate, type ErrorComponentProps } from "@tanstack/react-router";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
+import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { adminLeadsQuery, type LeadFilters } from "@/lib/admin-leads";
+import { adminLeadsQuery, filterAdminLeads, type LeadFilters } from "@/lib/admin-leads";
 import { markLeadContacted } from "@/lib/leads.functions";
 import { pageHead } from "@/components/site/seo";
 import { WhatsAppIcon } from "@/components/site/BrandIcons";
 
- type LeadSearch = { type?: "catering" | "franchise"; status?: "new" | "contacted" };
-
 export const Route = createFileRoute("/_authenticated/admin/leads")({
-  validateSearch: (search: Record<string, unknown>): LeadSearch => ({
-    ...(search["type"] === "catering" || search["type"] === "franchise" ? { type: search["type"] } : {}),
-    ...(search["status"] === "new" || search["status"] === "contacted" ? { status: search["status"] } : {}),
-  }),
-  loaderDeps: ({ search }): LeadFilters => ({ leadType: search.type ?? "all", status: search.status ?? "all" }),
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(adminLeadsQuery(deps)),
+  loader: ({ context }) => context.queryClient.ensureQueryData(adminLeadsQuery({ leadType: "all", status: "all" })),
   head: () => ({ ...pageHead("Manage Leads", "Private Sharma's Kulche catering and franchise lead management."), meta: [...pageHead("Manage Leads", "Private Sharma's Kulche catering and franchise lead management.").meta, { name: "robots", content: "noindex,nofollow" }] }),
   component: AdminLeads,
   errorComponent: ({ error }: ErrorComponentProps) => <div className="mx-auto max-w-2xl px-4 py-32 text-center"><h1 className="text-4xl">Leads unavailable</h1><p className="mt-4 text-muted-foreground">{error instanceof Error ? error.message : "Please try again."}</p></div>,
 });
 
 function AdminLeads() {
-  const search = Route.useSearch();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const filters = { leadType: search.type ?? "all", status: search.status ?? "all" } as const;
-  const { data: leads } = useSuspenseQuery(adminLeadsQuery(filters));
+  const [filters, setFilters] = useState<LeadFilters>({ leadType: "all", status: "all" });
+  const { data: allLeads } = useSuspenseQuery(adminLeadsQuery({ leadType: "all", status: "all" }));
+  const leads = filterAdminLeads(allLeads, filters);
   const mutation = useMutation({
     mutationFn: (id: string) => markLeadContacted({ data: { id } }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-leads"] }),
@@ -49,14 +43,12 @@ function AdminLeads() {
       <div className="mt-8 flex flex-wrap gap-3 rounded-3xl bg-card p-4 shadow-soft">
         <label className="text-sm font-medium">Lead type <span className="sr-only">filter</span>
           <select aria-label="Filter by lead type" className={`${select} ml-2`} value={filters.leadType} onChange={(event) => {
-            const value = event.target.value;
-            navigate({ to: "/admin/leads", search: { ...(value === "all" ? {} : { type: value as "catering" | "franchise" }), ...(search.status ? { status: search.status } : {}) } });
+            setFilters((current) => ({ ...current, leadType: event.target.value as LeadFilters["leadType"] }));
           }}><option value="all">All</option><option value="catering">Catering</option><option value="franchise">Franchise</option></select>
         </label>
         <label className="text-sm font-medium">Status
           <select aria-label="Filter by status" className={`${select} ml-2`} value={filters.status} onChange={(event) => {
-            const value = event.target.value;
-            navigate({ to: "/admin/leads", search: { ...(search.type ? { type: search.type } : {}), ...(value === "all" ? {} : { status: value as "new" | "contacted" }) } });
+            setFilters((current) => ({ ...current, status: event.target.value as LeadFilters["status"] }));
           }}><option value="all">All</option><option value="new">New</option><option value="contacted">Contacted</option></select>
         </label>
       </div>
