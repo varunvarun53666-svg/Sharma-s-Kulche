@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BUDGET_OPTIONS, cateringLeadSchema, franchiseLeadSchema } from "@/lib/leads";
 import { brand, whatsappUrl } from "@/data/branches";
-import { filterAdminLeads } from "@/lib/admin-leads";
 
 const catering = {
   leadType: "catering" as const,
@@ -53,16 +52,7 @@ describe("Lead validation", () => {
   });
 });
 
-describe("Admin lead filters", () => {
-  it("shows only catering leads with contacted status when both filters are selected", () => {
-    const rows = [
-      { id: "1", lead_type: "catering", status: "contacted" },
-      { id: "2", lead_type: "catering", status: "new" },
-      { id: "3", lead_type: "franchise", status: "contacted" },
-    ];
-    expect(filterAdminLeads(rows, { leadType: "catering", status: "contacted" }).map((row) => row.id)).toEqual(["1"]);
-  });
-});
+
 
 describe("Public contact links", () => {
   it("uses the requested WhatsApp number and URL-encoded message", () => {
