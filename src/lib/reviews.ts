@@ -1,22 +1,8 @@
-import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
-import { supabase } from "@/integrations/supabase/client";
 
 export type Review = { id: string; name: string; branch: string; rating: number; comment: string; created_at: string };
 
-export const reviewsQuery = queryOptions({
-  queryKey: ["reviews", "approved"],
-  queryFn: async (): Promise<Review[]> => {
-    const { data, error } = await supabase
-      .from("reviews")
-      .select("id,name,branch,rating,comment,created_at")
-      .eq("approved", true)
-      .order("created_at", { ascending: false })
-      .limit(60);
-    if (error) throw new Error(error.message);
-    return data ?? [];
-  },
-});
+
 
 export const reviewSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(60),

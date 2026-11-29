@@ -1,5 +1,4 @@
 import { z } from "zod";
-import type { Tables } from "@/integrations/supabase/types";
 
 export const EVENT_TYPES = ["Office / Corporate", "Wedding", "Birthday / Party", "Other Event"] as const;
 export const BRANCH_OPTIONS = ["Kammanahalli", "VV Puram", "Bharathiya City", "Not sure"] as const;
@@ -39,7 +38,6 @@ export const leadSubmissionSchema = z.discriminatedUnion("leadType", [cateringLe
 export type CateringLeadInput = z.infer<typeof cateringLeadSchema>;
 export type FranchiseLeadInput = z.infer<typeof franchiseLeadSchema>;
 export type LeadSubmission = z.infer<typeof leadSubmissionSchema>;
-export type Lead = Tables<"leads">;
 
 export function validationMessages(error: z.ZodError) {
   return Object.fromEntries(error.issues.map((issue) => [String(issue.path[0]), issue.message]));
