@@ -7,7 +7,7 @@ import heroImg from "@/assets/hero-kulcha.jpg";
 import makingImg from "@/assets/making-kulcha.jpg";
 import { menu } from "@/data/menu";
 import { branches, brand } from "@/data/branches";
-import { reviewsQuery } from "@/lib/reviews";
+import { reviewsQuery } from "@/lib/reviews-api";
 import { pageHead } from "@/components/site/seo";
 import { Steam } from "@/components/site/Steam";
 import { Marquee } from "@/components/site/Marquee";

@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Star } from "lucide-react";
 import { toast } from "sonner";
 import hero from "@/assets/stuffed-kulcha.jpg";
-import { supabase } from "@/integrations/supabase/client";
-import { reviewsQuery, reviewSchema, looksLikeSpam } from "@/lib/reviews";
+import { reviewSchema, looksLikeSpam } from "@/lib/reviews";
+import { reviewsQuery, submitReview } from "@/lib/reviews-api";
 import { branches, brand } from "@/data/branches";
 import { pageHead } from "@/components/site/seo";
 import { PageHero } from "@/components/site/PageHero";
@@ -67,9 +67,8 @@ function ReviewForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const m = useMutation({
     mutationFn: async (v: { name: string; branch: string; rating: number; comment: string }) => {
-      const { error } = await supabase.from("reviews").insert({ ...v, approved: false });
-      if (error) throw new Error(error.message);
-    },
+  await submitReview({ data: v });
+},
     onSuccess: () => {
       toast.success("Thank you! Your review will appear once our team approves it.");
       qc.invalidateQueries({ queryKey: reviewsQuery.queryKey });
