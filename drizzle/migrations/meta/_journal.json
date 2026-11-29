@@ -15,6 +15,13 @@
       "when": 1795838284966,
       "tag": "0001_create_private_leads_and_admin_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795925986116,
+      "tag": "0002_secure_lead_functions_and_bootstrap_admin",
+      "breakpoints": true
     }
   ]
 }

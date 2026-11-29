@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { pageHead } from "@/components/site/seo";
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (search: Record<string, unknown>): { redirect?: string } => typeof search.redirect === "string" ? { redirect: search.redirect } : {},
+  validateSearch: (search: Record<string, unknown>): { redirect?: string } => typeof search["redirect"] === "string" ? { redirect: search["redirect"] } : {},
   head: () => ({ ...pageHead("Admin Sign In", "Secure sign-in for Sharma's Kulche lead management."), meta: [...pageHead("Admin Sign In", "Secure sign-in for Sharma's Kulche lead management.").meta, { name: "robots", content: "noindex,nofollow" }] }),
   component: Auth,
 });

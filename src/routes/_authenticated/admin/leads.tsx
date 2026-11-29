@@ -1,8 +1,8 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, type ErrorComponentProps } from "@tanstack/react-router";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { adminLeadsQuery } from "@/lib/admin-leads";
+import { adminLeadsQuery, type LeadFilters } from "@/lib/admin-leads";
 import { markLeadContacted } from "@/lib/leads.functions";
 import { pageHead } from "@/components/site/seo";
 import { WhatsAppIcon } from "@/components/site/BrandIcons";
@@ -11,13 +11,14 @@ import { WhatsAppIcon } from "@/components/site/BrandIcons";
 
 export const Route = createFileRoute("/_authenticated/admin/leads")({
   validateSearch: (search: Record<string, unknown>): LeadSearch => ({
-    ...(search.type === "catering" || search.type === "franchise" ? { type: search.type } : {}),
-    ...(search.status === "new" || search.status === "contacted" ? { status: search.status } : {}),
+    ...(search["type"] === "catering" || search["type"] === "franchise" ? { type: search["type"] } : {}),
+    ...(search["status"] === "new" || search["status"] === "contacted" ? { status: search["status"] } : {}),
   }),
-  loader: ({ context, search }) => context.queryClient.ensureQueryData(adminLeadsQuery({ leadType: search.type ?? "all", status: search.status ?? "all" })),
+  loaderDeps: ({ search }): LeadFilters => ({ leadType: search.type ?? "all", status: search.status ?? "all" }),
+  loader: ({ context, deps }) => context.queryClient.ensureQueryData(adminLeadsQuery(deps)),
   head: () => ({ ...pageHead("Manage Leads", "Private Sharma's Kulche catering and franchise lead management."), meta: [...pageHead("Manage Leads", "Private Sharma's Kulche catering and franchise lead management.").meta, { name: "robots", content: "noindex,nofollow" }] }),
   component: AdminLeads,
-  errorComponent: ({ error }) => <div className="mx-auto max-w-2xl px-4 py-32 text-center"><h1 className="text-4xl">Leads unavailable</h1><p className="mt-4 text-muted-foreground">{error.message}</p></div>,
+  errorComponent: ({ error }: ErrorComponentProps) => <div className="mx-auto max-w-2xl px-4 py-32 text-center"><h1 className="text-4xl">Leads unavailable</h1><p className="mt-4 text-muted-foreground">{error instanceof Error ? error.message : "Please try again."}</p></div>,
 });
 
 function AdminLeads() {

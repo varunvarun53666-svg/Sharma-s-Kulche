@@ -19,7 +19,7 @@ export async function sendLeadNotification({
   leadId,
   createdAt,
 }: {
-  apiKey?: string;
+  apiKey: string | undefined;
   from: string;
   lead: LeadSubmission;
   leadId: string;
