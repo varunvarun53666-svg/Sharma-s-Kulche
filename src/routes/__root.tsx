@@ -20,6 +20,7 @@ import { FloatingActions } from "@/components/site/FloatingActions";
 import { Toaster } from "@/components/ui/sonner";
 import { branches } from "@/data/branches";
 import { CateringModalProvider } from "@/components/site/CateringModal";
+import { CartProvider } from "@/lib/cart";
 
 const restaurantSchema = {
   "@context": "https://schema.org",
@@ -146,6 +147,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <CartProvider>
       <CateringModalProvider>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Skip to content</a>
@@ -159,6 +161,7 @@ function RootComponent() {
       <FloatingActions />
       <Toaster richColors position="top-center" />
       </CateringModalProvider>
+      </CartProvider>
     </QueryClientProvider>
   );
 }

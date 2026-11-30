@@ -1,9 +1,20 @@
-# Sharma's Kulche update
+# Sharma's Kulche online ordering
 
-- [x] Add shared contact details, official social icons, Google review links and branch review support.
-- [x] Build the accessible catering popup, session triggers, and permanent navigation links.
-- [x] Build the Franchise page, home-page enquiry strip, and both validated lead forms.
-- [x] Add private lead storage, spam/rate protection, and optional server-side Resend support; sending is off at the owner's choice.
-- [x] Add password-protected admin sign-in and lead filtering/contacted controls.
-- [x] Run focused tests and browser checks; document only remaining manual account/email setup.
-- [ ] Owner creates varun53666@gmail.com under More → Users with a chosen password; the automatic admin-role trigger then grants access.
+- [x] Stage 0 — Remove Gallery and Our Story, move Contact to `/contact`, update navigation/footer, hero ordering actions, and cart entry point. Verified: build OK, 17 tests passing, desktop/mobile browser checks clean.
+- [ ] Stage 1 — Add external-database SQL setup, RLS, staff roles, delivery/site settings, branches, and the supplied draft menu seed.
+- [ ] Stage 2 — Build the database-backed ordering menu, branch availability, persistent cart drawer, and `/cart`.
+- [ ] Stage 3 — Build guest checkout, server-side branch/distance selection, delivery fees, and boundary tests.
+- [ ] Stage 4 — Add Razorpay order creation, Web Crypto signature verification, webhooks, expiry, retries, and refunds.
+- [ ] Stage 5 — Add public order confirmation/tracking, order lookup, and optional customer order history.
+- [ ] Stage 6 — Build staff admin orders, menu, settings, payments, reports, staff, printing, and branch controls.
+- [ ] Stage 7 — Add non-blocking Telegram and email order alerts behind `notifyNewOrder`.
+- [ ] Stage 8 — Add quoted Borzo rider booking, callback handling, and manual fallback.
+- [ ] Stage 9 — Add legal/policy pages and footer legal/business details.
+- [ ] Stage 10 — Finish structured data, access/business-rule tests, documentation, and go-live checklist.
+- [ ] External setup — Owner supplies the external project URL and credentials, runs the supplied SQL, and creates the owner staff account.
+
+## Existing behaviour to preserve
+
+- Catering/franchise leads and reviews continue through the existing Google Sheets server flow.
+- Keep the saffron/cream/charcoal design, existing contact links, social icons, and branch content.
+- Only Kammanahalli and Bharathiya City offer online ordering; VV Puram remains dine-in/takeaway.

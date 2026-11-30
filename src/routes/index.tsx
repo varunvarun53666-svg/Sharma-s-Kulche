@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { Flame, ScrollText, Soup, MapPinned } from "lucide-react";
+import { Flame, ScrollText, Soup, MapPinned, Bike, ChefHat, ShoppingBag } from "lucide-react";
 import heroImg from "@/assets/hero-kulcha.jpg";
 import makingImg from "@/assets/making-kulcha.jpg";
 import { menu } from "@/data/menu";
@@ -62,13 +62,32 @@ function Home() {
             Bengaluru's favourite kulche, served fresh at 3 branches.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link to="/menu" className="rounded-full bg-fire px-8 py-4 text-center font-semibold text-primary-foreground shadow-warm transition-transform hover:scale-105">View Menu</Link>
+            <Link to="/menu" className="rounded-full bg-fire px-8 py-4 text-center font-semibold text-primary-foreground shadow-warm transition-transform hover:scale-105">Order Online</Link>
             <Link to="/locations" className="rounded-full border-2 border-charcoal-foreground/60 px-8 py-4 text-center font-semibold text-charcoal-foreground backdrop-blur transition-colors hover:bg-charcoal-foreground hover:text-charcoal">Find a Branch</Link>
           </motion.div>
         </div>
       </section>
 
       <div className="relative z-10 -mt-6"><Marquee /></div>
+
+      <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
+        <FadeUp className="grid items-center gap-8 rounded-[2rem] bg-charcoal p-7 text-charcoal-foreground shadow-warm sm:p-10 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-accent">Order direct from our kitchen</p>
+            <h2 className="mt-3 text-4xl sm:text-5xl">From our tawa to your table.</h2>
+            <p className="mt-4 max-w-xl text-charcoal-foreground/70">Pick your favourites, choose delivery from Kammanahalli or Bharathiya City, and we’ll make everything fresh for your order.</p>
+            <Link to="/menu" className="mt-7 inline-flex items-center gap-2 rounded-full bg-fire px-7 py-3.5 font-semibold text-primary-foreground shadow-warm"><ShoppingBag className="size-5" />Start your order</Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+            {[{ icon: ShoppingBag, text: "Choose your dishes" }, { icon: Bike, text: "Confirm your delivery location" }, { icon: ChefHat, text: "We cook it fresh" }].map((step, index) => (
+              <div key={step.text} className="flex items-center gap-4 rounded-2xl border border-charcoal-foreground/10 bg-charcoal-foreground/5 p-4">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-fire text-primary-foreground"><step.icon className="size-5" /></span>
+                <p className="text-sm font-medium"><span className="mr-2 text-accent">0{index + 1}</span>{step.text}</p>
+              </div>
+            ))}
+          </div>
+        </FadeUp>
+      </section>
 
       <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
         <SectionTitle eyebrow="Signature Dishes" title="The plates people queue for" sub="Every kulcha is rolled, stuffed and slapped onto the tawa the moment you order." />

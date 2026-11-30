@@ -46,7 +46,7 @@ export function CateringModalProvider({ children }: { children: ReactNode }) {
 
   const openAutomatically = useCallback(() => {
     const path = pathnameRef.current;
-    if (path === "/story" || path === "/auth" || path.startsWith("/admin")) return;
+    if (path === "/contact" || path === "/auth" || path.startsWith("/admin")) return;
     if (storageGet(window.sessionStorage, SESSION_KEY)) return;
     const dismissedUntil = Number(storageGet(window.localStorage, DISMISS_KEY) ?? 0);
     if (dismissedUntil > Date.now()) return;
@@ -60,7 +60,7 @@ export function CateringModalProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!openedAtRef.current) openedAtRef.current = Date.now();
-    if (pathname === "/story" || pathname === "/auth" || pathname.startsWith("/admin")) return;
+    if (pathname === "/contact" || pathname === "/auth" || pathname.startsWith("/admin")) return;
     const remaining = Math.max(0, 15000 - (Date.now() - openedAtRef.current));
     const timer = setTimeout(openAutomatically, remaining);
     const onScroll = () => {
