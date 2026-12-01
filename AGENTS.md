@@ -35,3 +35,5 @@ use the editor.
 - Open/Closed badges compute in IST via src/lib/hours.ts on the client only (avoids hydration mismatch).
 - Contact form sends via a pre-filled WhatsApp message (no table) — keep it that way unless asked to store enquiries.
 - Catering and franchise leads use server-validated server functions and privileged inserts; only admin-role accounts may read leads or mark them contacted, and Resend notification sending stays optional so mail failures never block saving.
+- Online ordering uses the owner's external Supabase project: SQL lives in database/external/ (owner runs it manually) and server code reads ORDERS_DB_* first, then SUPABASE_*, via src/lib/orders-db.server.ts — Lovable reserves SUPABASE_*/VITE_* and the generated client still points at Lovable Cloud.
+- Ordering money is integer paise calculated server-side from database prices; the browser never supplies prices, fees or distance.

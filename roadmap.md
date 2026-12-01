@@ -1,7 +1,7 @@
 # Sharma's Kulche online ordering
 
 - [x] Stage 0 — Remove Gallery and Our Story, move Contact to `/contact`, update navigation/footer, hero ordering actions, and cart entry point. Verified: build OK, 17 tests passing, desktop/mobile browser checks clean.
-- [ ] Stage 1 — Add external-database SQL setup, RLS, staff roles, delivery/site settings, branches, and the supplied draft menu seed.
+- [x] Stage 1 — External-database SQL setup, RLS, staff roles, settings, branches and 57-item draft menu (`database/external/`). Verified on a temporary Postgres: runs twice cleanly, public blocked from orders. Waiting on owner to run SQL + add service key.
 - [ ] Stage 2 — Build the database-backed ordering menu, branch availability, persistent cart drawer, and `/cart`.
 - [ ] Stage 3 — Build guest checkout, server-side branch/distance selection, delivery fees, and boundary tests.
 - [ ] Stage 4 — Add Razorpay order creation, Web Crypto signature verification, webhooks, expiry, retries, and refunds.

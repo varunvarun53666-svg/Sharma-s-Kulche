@@ -34,4 +34,11 @@ bun run dev
 bun run test
 ```
 
-Online-ordering database, payment, delivery and go-live setup will be documented as those stages are completed.
+## Ordering database setup (external Supabase)
+
+1. Supabase → SQL Editor: paste and run `database/external/001_online_ordering.sql` (safe to re-run).
+2. Supabase → Authentication → Users: create your owner account (email + password).
+3. SQL Editor: run `database/external/002_make_owner.sql` to make that account the owner.
+4. Add the service role key as a server secret (`ORDERS_DB_SERVICE_ROLE_KEY` in Lovable, `SUPABASE_SERVICE_ROLE_KEY` on Cloudflare). See `.env.example` for every variable.
+
+These files are kept outside `drizzle/` and `supabase/migrations/` because those folders are applied to this project's built-in Lovable Cloud database, not your external project.
